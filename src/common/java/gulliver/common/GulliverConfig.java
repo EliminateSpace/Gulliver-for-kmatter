@@ -30,7 +30,7 @@ import java.util.Map;
  *                 as a flat overrides map keyed by lowercase entity name or 'entity{id}')
  *   [size-limit]  per-class min/max + per-entity-name min/max overrides
  *
- * All fields default to the same values the 1.6.4 mod's defaults (0.125/8.0/...);
+ * All fields default to the same values the 1.6.4 mod's defaults except the player size limit, which this fork raises to 32.0 for kmatter;
  * spawn-size strings preserve the "1.0" / range / height-notation flexibility of
  * the original (parsed by GulliverEnvoy.getSizeFromRangeString in Phase 3(2)).
  *
@@ -46,7 +46,7 @@ public final class GulliverConfig {
     /** Largest size the config may allow. */
     public static final float MAX_SIZE = 32.0F;
     private static final double DEFAULT_MIN = 0.125D;
-    private static final double DEFAULT_MAX = 8.0D;
+    private static final double DEFAULT_MAX = 32.0D;
     /** Largest trample damage multiplier. */
     public static final double MAX_TRAMPLE_DAMAGE = 10.0D;
     /** Largest sound scaling strength (volume and pitch). */
@@ -502,14 +502,14 @@ public final class GulliverConfig {
          * per-class and per-entity limits can only narrow it.
          */
         public double minEntitySize = 0.125D;
-        public double maxEntitySize = 8.0D;
+        public double maxEntitySize = 32.0D;
         /**
          * The range the base size (what the commands and keys set) may take;
          * potions multiply on top, up to the limits above. Keep these in step
          * with minEntitySize / maxEntitySize when widening the range.
          */
         public double minEntityBaseSize = 0.125D;
-        public double maxEntityBaseSize = 8.0D;
+        public double maxEntityBaseSize = 32.0D;
         /** Tiny anglers' bobbers grab onto blocks; reeling in pulls you up (1.6.4). */
         public boolean fishingRodGrapple = true;
         /** Largest size whose fishing rod works as a grappling hook (tiny = below 0.3). */
@@ -699,13 +699,15 @@ public final class GulliverConfig {
          * (default on) allows it in that world. Off: one pick per player
          * (operators can still reset it).
          */
-        public boolean allowRepick = false;
+        public boolean allowRepick = true;
 
         public static List<StarterChoice> defaultChoices() {
             List<StarterChoice> list = new ArrayList<>();
             list.add(new StarterChoice("tiny", 0.125D));
             list.add(new StarterChoice("normal", 1.0D));
             list.add(new StarterChoice("giant", 8.0D));
+            list.add(new StarterChoice("huge", 16.0D));
+            list.add(new StarterChoice("colossal", 32.0D));
             return list;
         }
     }
@@ -734,7 +736,7 @@ public final class GulliverConfig {
     public static final class SizeLimit {
         /** 0 in any of these means "use general.minEntitySize / maxEntitySize". */
         public double minPlayerSize = 0.125D;
-        public double maxPlayerSize = 8.0D;
+        public double maxPlayerSize = 32.0D;
         public double minAnimalSize = 0.125D;
         public double maxAnimalSize = 8.0D;
         public double minMonsterSize = 0.125D;

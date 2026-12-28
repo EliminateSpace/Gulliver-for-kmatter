@@ -270,17 +270,19 @@ final class SelfTestCore {
         GulliverConfig c = new GulliverConfig();
         c.validate();
         GulliverConfig.StarterSize st = c.starterSize;
-        check(failures, !st.allowRepick, "re-picking the starter size is off unless the config turns it on");
-        check(failures, st.enabled && st.choices.size() == 3 && st.choices.get(0).size == 0.125D
-                        && st.choices.get(2).size == 8.0D && c.customMin() == 0.125D && c.customMax() == 8.0D,
-                "starter sizes default to Tiny 1/8, Normal, Giant 8; the custom range follows the player limits");
-        st.choices.remove(2);
+        check(failures, st.allowRepick, "re-picking the starter size is on by default");
+        check(failures, st.enabled && st.choices.size() == 5 && st.choices.get(0).size == 0.125D
+                        && st.choices.get(1).size == 1.0D && st.choices.get(2).size == 8.0D
+                        && st.choices.get(3).size == 16.0D && st.choices.get(4).size == 32.0D
+                        && c.customMin() == 0.125D && c.customMax() == 32.0D,
+                "starter sizes default to Tiny 1/8, Normal, Giant 8, Huge 16 and Colossal 32; the custom range follows the player limits");
+        st.choices.remove(4);
         st.choices.add(new GulliverConfig.StarterChoice("huge", 64.0D));
         st.choices.add(new GulliverConfig.StarterChoice("dup", 1.0D));
         st.choices.add(new GulliverConfig.StarterChoice("bad", -2.0D));
         st.choices.add(null);
         c.validate();
-        check(failures, st.choices.size() == 3 && st.choices.get(2).size == 8.0D,
+        check(failures, st.choices.size() == 5 && st.choices.get(4).size == 32.0D,
                 "a starter size above the player limit is clamped; duplicates, negatives and blanks are dropped");
         check(failures, gulliver.common.StarterSizes.resolve(c, 0.125F) == 0.125F
                         && gulliver.common.StarterSizes.resolve(c, 1.0001F) == 1.0F
@@ -289,7 +291,7 @@ final class SelfTestCore {
                 "the server takes only offered starter sizes");
         st.allowCustom = true;
         check(failures, gulliver.common.StarterSizes.resolve(c, 2.5F) == 2.5F
-                        && Float.isNaN(gulliver.common.StarterSizes.resolve(c, 9.0F)),
+                        && Float.isNaN(gulliver.common.StarterSizes.resolve(c, 40.0F)),
                 "with custom sizes on, anything inside the custom range is taken");
 
         FriendlyByteBuf buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());

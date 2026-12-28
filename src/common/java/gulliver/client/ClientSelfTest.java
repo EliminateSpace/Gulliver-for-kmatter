@@ -182,7 +182,7 @@ public final class ClientSelfTest {
                         + (mc.gui.screen() == null ? "none" : mc.gui.screen().getClass().getSimpleName()) + ")");
                 if (open) {
                     StarterSizeScreen picker = (StarterSizeScreen) mc.gui.screen();
-                    check(picker.optionCount() == 3, "the picker offers Tiny, Normal and Giant");
+                    check(picker.optionCount() == 5, "the picker offers Tiny, Normal, Giant, Huge and Colossal");
                     picker.pick(2);
                 }
             }
